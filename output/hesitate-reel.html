@@ -234,12 +234,59 @@ body.render .controls { display: none; }
             </g>
           </g>
         </g>
+        <!-- envelope -->
+        <g id="env" opacity="0" transform="translate(540 1370)">
+          <ellipse cx="0" cy="104" rx="130" ry="16" fill="#17323D" opacity=".2" filter="url(#b8)"/>
+          <g id="envDots" opacity="0" transform="translate(0 -138)">
+            <circle id="e0" cx="-30" cy="0" r="8" fill="#5F7A87"/><circle id="e1" cx="0" cy="0" r="8" fill="#5F7A87"/><circle id="e2" cx="30" cy="0" r="8" fill="#5F7A87"/>
+          </g>
+          <g id="paper" opacity="0">
+            <rect x="-86" y="-122" width="172" height="130" rx="12" fill="#FFFFFF" stroke="#C7D5DC" stroke-width="3"/>
+            <line x1="-56" y1="-94" x2="56" y2="-94" stroke="#BCCDD6" stroke-width="8" stroke-linecap="round"/>
+            <line x1="-56" y1="-68" x2="30" y2="-68" stroke="#BCCDD6" stroke-width="8" stroke-linecap="round"/>
+          </g>
+          <rect x="-124" y="-70" width="248" height="160" rx="18" fill="#C9D7DE"/>
+          <rect x="-124" y="-80" width="248" height="160" rx="18" fill="url(#gCard)"/>
+          <path d="M -118 74 L -26 6 M 118 74 L 26 6" stroke="#C7D5DC" stroke-width="4" stroke-linecap="round"/>
+          <g id="flap"><path d="M -120 -78 L 120 -78 L 12 18 Q 0 28 -12 18 Z" fill="#E1EAF0" stroke="#C7D5DC" stroke-width="3" stroke-linejoin="round"/></g>
+          <circle id="seal" cx="0" cy="8" r="14" fill="url(#gScarf)"/>
+        </g>
+
+        <!-- recap -->
+        <g id="recap">
+          <g id="r0" opacity="0">
+            <ellipse cx="0" cy="96" rx="80" ry="14" fill="#17323D" opacity=".2" filter="url(#b8)"/>
+            <circle r="86" fill="url(#gCard)"/>
+            <text x="0" y="28" text-anchor="middle" font-size="88" font-weight="600" fill="var(--s-teal)">?</text>
+            <text x="0" y="172" text-anchor="middle" font-size="40" font-weight="500" fill="#5F7A87">unsure</text>
+          </g>
+          <g id="r1" opacity="0">
+            <ellipse cx="0" cy="96" rx="80" ry="14" fill="#17323D" opacity=".2" filter="url(#b8)"/>
+            <circle r="86" fill="url(#gCard)"/>
+            <rect x="-26" y="-34" width="18" height="68" rx="8" fill="var(--s-teal)"/>
+            <rect x="8" y="-34" width="18" height="68" rx="8" fill="var(--s-teal)"/>
+            <text x="0" y="172" text-anchor="middle" font-size="40" font-weight="500" fill="#5F7A87">pause</text>
+          </g>
+          <g id="r2" opacity="0">
+            <ellipse cx="0" cy="96" rx="80" ry="14" fill="#17323D" opacity=".2" filter="url(#b8)"/>
+            <circle r="86" fill="url(#gCard)"/>
+            <path d="M -28 44 L -28 -28 Q -28 -44 -12 -44 L 12 -44 Q 28 -44 28 -28 L 28 44 Z" fill="url(#gDoorR)"/>
+            <polyline points="-12,2 -2,13 15,-11" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="0" y="172" text-anchor="middle" font-size="40" font-weight="500" fill="#5F7A87">choose</text>
+          </g>
+          <path id="c0" d="M 397 1176 L 411 1190 L 397 1204" fill="none" stroke="#8AA0AB" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
+          <path id="c1" d="M 667 1176 L 681 1190 L 667 1204" fill="none" stroke="#8AA0AB" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
+        </g>
       </svg>
       <div class="hd" id="hook">Can’t <b>decide?</b></div>
       <div class="hd" id="word" aria-label="hesitate"></div>
       <div class="phon" id="phon"><b>verb</b>/ˈhez.ɪ.teɪt/</div>
       <div class="def" id="defBlk">
         <p class="line" id="defLine"><span class="w em">to</span> <span class="w em">pause</span> <span class="w">because</span> <span class="w">you</span> <span class="w">are</span> <span class="w em">not</span> <span class="w em">sure</span> <span class="w">what</span> <span class="w">to</span> <span class="w">do</span></p>
+      </div>
+      <div class="blk" id="exBlk">
+        <div class="tag">example</div>
+        <p class="line" id="exLine"><span class="w">She</span> <span class="w hl em" id="hl">hesitated</span> <span class="w">before</span> <span class="w">opening</span> <span class="w">the</span> <span class="w">message.</span></p>
       </div>
     </div>
   </div>
@@ -248,17 +295,17 @@ body.render .controls { display: none; }
     <div class="row">
       <button class="btn" id="play" type="button">Пауза</button>
       <button class="ghost" id="restart" type="button">С начала</button>
-      <span class="time" id="time">0:00 / 0:20</span>
+      <span class="time" id="time">0:00 / 0:29</span>
     </div>
-    <input type="range" id="scrub" min="0" max="20" step="0.01" value="0" aria-label="Время">
+    <input type="range" id="scrub" min="0" max="29.5" step="0.01" value="0" aria-label="Время">
     <div class="segs" id="segs"></div>
-    <div class="note">Кадр 1080×1920 (9:16), 20 с. Озвучка и звук в MP4.</div>
+    <div class="note">Кадр 1080×1920 (9:16), 29,5 с. Озвучка и звук в MP4.</div>
   </div>
 </div>
 
 <script>
 (function () {
-  var DUR = 20;
+  var DUR = 29.5;
   var $ = function (id) { return document.getElementById(id); };
   var clamp01 = function (x) { return Math.max(0, Math.min(1, x)); };
   var ease = function (u) { return u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
@@ -299,16 +346,26 @@ body.render .controls { display: none; }
     word:  [[0,0],[2.0,0],[2.3,1],[20,1]],
     phon:  [[0,0],[2.6,0],[3.1,1],[20,1]],
     def:   [[0,0],[4.15,0],[4.5,1],[7.85,1],[8.25,0],[20,0]],
-    cam:   [[0,0],[20,1]]
+    cam:   [[0,0],[20,1]],
+    /* ending (20–29.5 s): example with envelope, then recap */
+    shrink:[[0,0],[20.0,0],[20.7,1],[29.5,1]],
+    sceneO:[[0,1],[24.8,1],[25.3,0],[29.5,0]],
+    wordBig:[[0,0],[24.9,0],[25.5,1],[29.5,1]],
+    phonOut:[[0,1],[24.6,1],[25.0,0],[29.5,0]],
+    ex:    [[0,0],[20.5,0],[20.9,1],[24.8,1],[25.2,0],[29.5,0]],
+    env:   [[0,0],[20.9,0],[21.4,1],[24.8,1],[25.2,0],[29.5,0]],
+    envDots:[[0,0],[21.5,0],[21.8,1],[23.8,1],[24.0,0],[29.5,0]],
+    flap:  [[0,1],[24.0,1],[24.55,-.85],[29.5,-.85]]
   };
 
   var wordEl = $('word'), letters = [];
   'hesitate'.split('').forEach(function (ch) { var s = document.createElement('span'); s.textContent = ch; wordEl.appendChild(s); letters.push(s); });
   var defWords = Array.prototype.slice.call($('defLine').querySelectorAll('.w'));
   var el = {};
+  var exWords = Array.prototype.slice.call($('exLine').querySelectorAll('.w'));
   ['scene','doorL','doorR','pg','pShadow','pLean','pBody','footL','footR','pack','belly','face','eyeL','eyeR','pupL','pupR','lidL','lidR','brL','brR','beak',
    'straps','tail','knot','flL','flR','ringOut','ringIn','sweat','dots','d0','d1','d2','qb',
-   'glowL','glowR','glowOpen','panelR','panelShade','spill','hook','phon','defBlk'].forEach(function (id) { el[id] = $(id); });
+   'glowL','glowR','glowOpen','panelR','panelShade','spill','hook','phon','defBlk','env','envDots','e0','e1','e2','flap','paper','seal','r0','r1','r2','c0','c1','exBlk','hl'].forEach(function (id) { el[id] = $(id); });
   function at(e, a, v) { e.setAttribute(a, v); }
 
   function render(t) {
@@ -321,16 +378,20 @@ body.render .controls { display: none; }
     el.hook.style.transform = 'scale(' + (.86 + .14 * pop) + ') translateY(' + ((1 - ho) * -20) + 'px)';
     var wo = tr(T.word, t);
     wordEl.style.opacity = wo > 0 ? 1 : 0;
+    var wb = tr(T.wordBig, t);
+    wordEl.style.transform = 'translateY(' + (wb * 500) + 'px) scale(' + (1 + wb * .65) + ')';
     letters.forEach(function (s, i) {
       var o = clamp01((t - 2.0 - i * .05) / .3);
       s.style.opacity = o; s.style.transform = 'translateY(' + ((1 - backOut(o)) * 34) + 'px)';
     });
-    el.phon.style.opacity = tr(T.phon, t);
+    el.phon.style.opacity = tr(T.phon, t) * tr(T.phonOut, t);
 
     /* scene: instantly on screen, tiny pop, slow push */
     var s = (.965 + .035 * easeOut(clamp01(t / .35))) * (1 + cam * .03);
-    at(el.scene, 'transform', 'translate(540 880) scale(' + s + ') translate(-540 -830)');
-    at(el.scene, 'opacity', clamp01(t / .12) * .999 + .001);
+    var sh = tr(T.shrink, t);
+    s *= 1 - .42 * sh;
+    at(el.scene, 'transform', 'translate(540 ' + (880 - 218 * sh) + ') scale(' + s + ') translate(-540 -830)');
+    at(el.scene, 'opacity', (clamp01(t / .12) * .999 + .001) * tr(T.sceneO, t));
     at(el.doorL, 'transform', 'translate(' + (-cam * 8) + ' 0)');
     at(el.doorR, 'transform', 'translate(' + (-cam * 8) + ' 0)');
 
@@ -409,11 +470,39 @@ body.render .controls { display: none; }
     /* meaning */
     el.defBlk.style.opacity = tr(T.def, t);
     defWords.forEach(function (wd, i) { var o = clamp01((t - 4.9 - i * .17) / .35); wd.style.opacity = o; wd.style.transform = 'translateY(' + ((1 - o) * 14) + 'px)'; });
+
+    /* example */
+    el.exBlk.style.opacity = tr(T.ex, t);
+    el.exBlk.style.transform = 'translateY(' + ((1 - clamp01((t - 20.5) / .6)) * 26 - clamp01((t - 24.8) / .5) * 14) + 'px)';
+    var exT = [20.85, 22.15, 22.75, 23.05, 23.4, 23.6];
+    exWords.forEach(function (wd, i) { var o = clamp01((t - exT[i]) / .35); wd.style.opacity = o; wd.style.transform = 'translateY(' + ((1 - o) * 16) + 'px)'; });
+    el.hl.style.setProperty('--u', clamp01((t - 22.3) / .6));
+
+    /* envelope */
+    at(el.env, 'opacity', tr(T.env, t));
+    at(el.envDots, 'opacity', tr(T.envDots, t));
+    ['e0', 'e1', 'e2'].forEach(function (id, i) { at(el[id], 'r', 8 * (.75 + .25 * Math.sin(t * 6 - i * 1.4))); });
+    var wob = (t > 21.4 && t < 24) ? Math.sin(t * 3.2) * 1.6 : 0, elift = (t > 21.4 && t < 24) ? Math.sin(t * 2) * 4 : 0;
+    at(el.env, 'transform', 'translate(540 ' + (1370 + elift) + ') rotate(' + wob + ')');
+    var fl = tr(T.flap, t);
+    at(el.flap, 'transform', 'translate(0 -78) scale(1 ' + fl + ') translate(0 78)');
+    at(el.seal, 'opacity', fl > .3 ? 1 : 0);
+    at(el.paper, 'opacity', clamp01((t - 24.2) / .4));
+    at(el.paper, 'transform', 'translate(0 ' + (-clamp01((t - 24.2) / .5) * 18) + ')');
+
+    /* recap: icons pop with the narrator: unsure, pause, choose */
+    [el.r0, el.r1, el.r2].forEach(function (g, i) {
+      var u = clamp01((t - [26.3, 27.0, 27.7][i]) / .45);
+      at(g, 'opacity', easeOut(u));
+      at(g, 'transform', 'translate(' + (270 + i * 270) + ' ' + (1190 + (1 - easeOut(u)) * 30) + ') scale(' + (.8 + .2 * backOut(u)) + ')');
+    });
+    at(el.c0, 'opacity', clamp01((t - 26.75) / .3));
+    at(el.c1, 'opacity', clamp01((t - 27.45) / .3));
   }
 
   var t = 0, playing = true, last = performance.now();
   var playBtn = $('play'), scrub = $('scrub'), timeEl = $('time'), frame = $('frame'), stage = $('stage');
-  var segs = [['Хук', 0, 2], ['Слово', 2, 4], ['Значение', 4, 8], ['Синяя', 8, 13], ['Зелёная', 13, 16], ['Выбор', 16, 20]];
+  var segs = [['Хук', 0, 2], ['Слово', 2, 4], ['Значение', 4, 8], ['Синяя', 8, 13], ['Зелёная', 13, 16], ['Выбор', 16, 20], ['Пример', 20, 25], ['Повтор', 25, 29.5]];
   var segBtns = segs.map(function (sg) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'seg';
     b.style.flex = (sg[2] - sg[1]) + ' 1 0';
@@ -424,7 +513,7 @@ body.render .controls { display: none; }
   function fmt(x) { var s = Math.floor(x); return '0:' + (s < 10 ? '0' : '') + s; }
   function ui() {
     playBtn.textContent = playing ? 'Пауза' : (t >= DUR ? 'Ещё раз' : 'Играть');
-    scrub.value = t; timeEl.textContent = fmt(t) + ' / 0:20';
+    scrub.value = t; timeEl.textContent = fmt(t) + ' / 0:29';
     segs.forEach(function (sg, i) { segBtns[i].classList.toggle('on', t >= sg[1] && (t < sg[2] || i === segs.length - 1)); });
   }
   function tick(now) {
