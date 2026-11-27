@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap">
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden}
+.stage{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 38%,#EDF2F5 0%,#D9E3E9 100%);font-family:'Outfit',system-ui,sans-serif;color:#17323D}
+.c{position:absolute;left:90px;width:900px;text-align:center}
+.tag{top:700px;font-size:38px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#1F8A84}
+.l1,.l2{font-size:150px;font-weight:600;letter-spacing:-.025em;line-height:1;text-shadow:0 6px 0 rgba(23,50,61,.07),0 18px 30px rgba(23,50,61,.10)}
+.l1{top:790px}.l2{top:960px}.l2 b{color:#1F8A84;font-weight:600}
+.bar{position:absolute;left:340px;top:1180px;width:400px;height:12px;border-radius:6px;background:#C9D7DE;overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:#1F8A84;border-radius:6px;transform-origin:left;transform:scaleX(0)}
+</style></head><body><div class="stage" id="st">
+<div class="c tag" id="tag">English vocabulary</div>
+<div class="c l1" id="l1">One word.</div>
+<div class="c l2" id="l2"><b>20</b> seconds.</div>
+<div class="bar" id="bar"><i id="fill"></i></div>
+</div><script>
+const c=x=>Math.max(0,Math.min(1,x)),eo=u=>1-Math.pow(1-u,3);
+function show(id,t0,t){const e=document.getElementById(id),u=eo(c((t-t0)/.45));e.style.opacity=u;e.style.transform=`translateY(${(1-u)*30}px)`}
+window.__seek=t=>{show('tag',.1,t);show('l1',.35,t);show('l2',1.25,t);show('bar',1.6,t);
+document.getElementById('fill').style.transform=`scaleX(${eo(c((t-1.7)/1.0))})`;
+const out=1-c((t-2.6)/.4);for(const id of['tag','l1','l2','bar']){const e=document.getElementById(id);e.style.opacity=+e.style.opacity*out}};
+</script></body></html>
