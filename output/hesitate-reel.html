@@ -95,6 +95,12 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
 .phon { top: 418px; }
 .def { position: absolute; left: 90px; width: 900px; top: 1318px; text-align: center; opacity: 0; }
 .def .line { font-size: 66px; }
+#cta { font-size: 104px; }
+#cta b { color: var(--s-teal); font-weight: 600; }
+.ctaSub b { color: var(--s-ink); font-weight: 600; }
+.ctaSub { position: absolute; left: 0; width: 1080px; top: 1196px; text-align: center; font-size: 50px; font-weight: 400; color: var(--s-soft); opacity: 0; }
+.ctaRow { position: absolute; left: 0; width: 1080px; top: 1296px; text-align: center; opacity: 0; }
+.ctaRow span { display: inline-block; border: 3px solid var(--s-teal); color: var(--s-teal); border-radius: 999px; padding: 12px 46px 14px; font-size: 42px; font-weight: 500; letter-spacing: .01em; background: rgba(255,255,255,.55); }
 body.render { padding: 0 !important; background: #000; }
 body.render .page { max-width: none; display: block; }
 body.render .frame { border-radius: 0; box-shadow: none; }
@@ -284,6 +290,9 @@ body.render .controls { display: none; }
       <div class="def" id="defBlk">
         <p class="line" id="defLine"><span class="w em">to</span> <span class="w em">pause</span> <span class="w">because</span> <span class="w">you</span> <span class="w">are</span> <span class="w em">not</span> <span class="w em">sure</span> <span class="w">what</span> <span class="w">to</span> <span class="w">do</span></p>
       </div>
+      <div class="hd" id="cta">See you <b>tomorrow</b></div>
+      <div class="ctaSub" id="ctaSub">a new word every day with <b>Lapsi</b></div>
+      <div class="ctaRow" id="ctaRow"><span>+ follow @lapsiEnglish</span></div>
       <div class="blk" id="exBlk">
         <div class="tag">example</div>
         <p class="line" id="exLine"><span class="w">She</span> <span class="w hl em" id="hl">hesitated</span> <span class="w">before</span> <span class="w">opening</span> <span class="w">the</span> <span class="w">message.</span></p>
@@ -295,17 +304,17 @@ body.render .controls { display: none; }
     <div class="row">
       <button class="btn" id="play" type="button">Пауза</button>
       <button class="ghost" id="restart" type="button">С начала</button>
-      <span class="time" id="time">0:00 / 0:29</span>
+      <span class="time" id="time">0:00 / 0:35</span>
     </div>
-    <input type="range" id="scrub" min="0" max="29.5" step="0.01" value="0" aria-label="Время">
+    <input type="range" id="scrub" min="0" max="35.5" step="0.01" value="0" aria-label="Время">
     <div class="segs" id="segs"></div>
-    <div class="note">Кадр 1080×1920 (9:16), 29,5 с. Озвучка и звук в MP4.</div>
+    <div class="note">Кадр 1080×1920 (9:16), 35,5 с. Озвучка и звук в MP4.</div>
   </div>
 </div>
 
 <script>
 (function () {
-  var DUR = 29.5;
+  var DUR = 35.5;
   var $ = function (id) { return document.getElementById(id); };
   var clamp01 = function (x) { return Math.max(0, Math.min(1, x)); };
   var ease = function (u) { return u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
@@ -355,8 +364,22 @@ body.render .controls { display: none; }
     ex:    [[0,0],[20.5,0],[20.9,1],[24.8,1],[25.2,0],[29.5,0]],
     env:   [[0,0],[20.9,0],[21.4,1],[24.8,1],[25.2,0],[29.5,0]],
     envDots:[[0,0],[21.5,0],[21.8,1],[23.8,1],[24.0,0],[29.5,0]],
-    flap:  [[0,1],[24.0,1],[24.55,-.85],[29.5,-.85]]
+    flap:  [[0,1],[24.0,1],[24.55,-.85],[29.5,-.85]],
+    /* soft call to action (29.5–35.5 s) */
+    recapOut:[[0,1],[29.35,1],[29.8,0],[35.5,0]],
+    ctaScene:[[0,0],[29.75,0],[30.4,1],[35.5,1]],
+    ctaHead:[[0,0],[30.6,0],[31.2,1],[35.5,1]],
+    ctaSub:[[0,0],[31.5,0],[32.0,1],[35.5,1]],
+    ctaRow:[[0,0],[32.2,0],[32.8,1],[35.5,1]]
   };
+  T.cx.push([30.2,770],[30.9,560],[35.5,560]);
+  T.turn.push([30.15,.8],[30.35,-.7],[30.85,-.7],[31.1,0],[35.5,0]);
+  T.flipR.push([30.1,-24],[30.5,-12],[35.5,-12]);
+  T.flipL.push([30.95,12],[31.3,150],[35.5,150]);
+  T.brW.push([30.9,3],[31.2,-2],[35.5,-2]);
+  T.brUp.push([30.9,4],[31.2,6],[35.5,6]);
+  T.joy.push([31.05,0],[31.2,-10],[31.36,0],[35.5,0]);
+  T.eye.push([33.0,1],[33.07,.1],[33.15,1],[35.5,1]);
 
   var wordEl = $('word'), letters = [];
   'hesitate'.split('').forEach(function (ch) { var s = document.createElement('span'); s.textContent = ch; wordEl.appendChild(s); letters.push(s); });
@@ -365,7 +388,7 @@ body.render .controls { display: none; }
   var exWords = Array.prototype.slice.call($('exLine').querySelectorAll('.w'));
   ['scene','doorL','doorR','pg','pShadow','pLean','pBody','footL','footR','pack','belly','face','eyeL','eyeR','pupL','pupR','lidL','lidR','brL','brR','beak',
    'straps','tail','knot','flL','flR','ringOut','ringIn','sweat','dots','d0','d1','d2','qb',
-   'glowL','glowR','glowOpen','panelR','panelShade','spill','hook','phon','defBlk','env','envDots','e0','e1','e2','flap','paper','seal','r0','r1','r2','c0','c1','exBlk','hl'].forEach(function (id) { el[id] = $(id); });
+   'glowL','glowR','glowOpen','panelR','panelShade','spill','hook','phon','defBlk','env','envDots','e0','e1','e2','flap','paper','seal','r0','r1','r2','c0','c1','exBlk','hl','cta','ctaSub','ctaRow'].forEach(function (id) { el[id] = $(id); });
   function at(e, a, v) { e.setAttribute(a, v); }
 
   function render(t) {
@@ -377,7 +400,14 @@ body.render .controls { display: none; }
     el.hook.style.opacity = ho;
     el.hook.style.transform = 'scale(' + (.86 + .14 * pop) + ') translateY(' + ((1 - ho) * -20) + 'px)';
     var wo = tr(T.word, t);
-    wordEl.style.opacity = wo > 0 ? 1 : 0;
+    wordEl.style.opacity = (wo > 0 ? 1 : 0) * tr(T.recapOut, t);
+    $('recap').setAttribute('opacity', tr(T.recapOut, t));
+    var ch = tr(T.ctaHead, t);
+    el.cta.style.opacity = ch; el.cta.style.transform = 'translateY(' + ((1 - easeOut(ch)) * 24) + 'px)';
+    var csb = tr(T.ctaSub, t);
+    el.ctaSub.style.opacity = csb; el.ctaSub.style.transform = 'translateY(' + ((1 - easeOut(csb)) * 18) + 'px)';
+    var cr = tr(T.ctaRow, t);
+    el.ctaRow.style.opacity = cr; el.ctaRow.style.transform = 'translateY(' + ((1 - easeOut(cr)) * 18) + 'px) scale(' + (1 + .015 * Math.sin(Math.max(0, t - 32.8) * 2.4)) + ')';
     var wb = tr(T.wordBig, t);
     wordEl.style.transform = 'translateY(' + (wb * 500) + 'px) scale(' + (1 + wb * .65) + ')';
     letters.forEach(function (s, i) {
@@ -388,10 +418,12 @@ body.render .controls { display: none; }
 
     /* scene: instantly on screen, tiny pop, slow push */
     var s = (.965 + .035 * easeOut(clamp01(t / .35))) * (1 + cam * .03);
-    var sh = tr(T.shrink, t);
+    var sh = tr(T.shrink, t), cs = tr(T.ctaScene, t);
     s *= 1 - .42 * sh;
-    at(el.scene, 'transform', 'translate(540 ' + (880 - 218 * sh) + ') scale(' + s + ') translate(-540 -830)');
-    at(el.scene, 'opacity', (clamp01(t / .12) * .999 + .001) * tr(T.sceneO, t));
+    var scy = 880 - 218 * sh;
+    if (t >= 29.75) { s = .9 * (1.03 + clamp01((t - 29.75) / 6) * .02); scy = 780 + (1 - easeOut(cs)) * 30; }
+    at(el.scene, 'transform', 'translate(540 ' + scy + ') scale(' + s + ') translate(-540 -830)');
+    at(el.scene, 'opacity', t >= 29.75 ? cs : (clamp01(t / .12) * .999 + .001) * tr(T.sceneO, t));
     at(el.doorL, 'transform', 'translate(' + (-cam * 8) + ' 0)');
     at(el.doorR, 'transform', 'translate(' + (-cam * 8) + ' 0)');
 
@@ -438,6 +470,7 @@ body.render .controls { display: none; }
     at(el.brL, 'transform', 'translate(' + (-25 + fx) + ' ' + (-202 - up - asym) + ') rotate(' + (-w - asym) + ')');
     at(el.brR, 'transform', 'translate(' + (25 + fx) + ' ' + (-202 - up) + ') rotate(' + w + ')');
     var scratch = (t > 14.8 && t < 15.25) ? Math.sin(t * 34) * 10 : 0;
+    if (t > 31.2) scratch = Math.sin((t - 31.2) * 7) * 18 * (t < 33.6 ? 1 : Math.max(0, 1 - (t - 33.6) / .6));
     var shake = hooking ? Math.sin(t * 40) * 3 : 0;
     at(el.flL, 'transform', 'translate(-78 -142) rotate(' + (tr(T.flipL, t) + scratch + shake) + ')');
     at(el.flR, 'transform', 'translate(78 -142) rotate(' + (tr(T.flipR, t) - shake) + ')');
@@ -502,7 +535,7 @@ body.render .controls { display: none; }
 
   var t = 0, playing = true, last = performance.now();
   var playBtn = $('play'), scrub = $('scrub'), timeEl = $('time'), frame = $('frame'), stage = $('stage');
-  var segs = [['Хук', 0, 2], ['Слово', 2, 4], ['Значение', 4, 8], ['Синяя', 8, 13], ['Зелёная', 13, 16], ['Выбор', 16, 20], ['Пример', 20, 25], ['Повтор', 25, 29.5]];
+  var segs = [['Хук', 0, 2], ['Слово', 2, 4], ['Значение', 4, 8], ['Синяя', 8, 13], ['Зелёная', 13, 16], ['Выбор', 16, 20], ['Пример', 20, 25], ['Повтор', 25, 29.5], ['Финал', 29.5, 35.5]];
   var segBtns = segs.map(function (sg) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'seg';
     b.style.flex = (sg[2] - sg[1]) + ' 1 0';
@@ -513,7 +546,7 @@ body.render .controls { display: none; }
   function fmt(x) { var s = Math.floor(x); return '0:' + (s < 10 ? '0' : '') + s; }
   function ui() {
     playBtn.textContent = playing ? 'Пауза' : (t >= DUR ? 'Ещё раз' : 'Играть');
-    scrub.value = t; timeEl.textContent = fmt(t) + ' / 0:29';
+    scrub.value = t; timeEl.textContent = fmt(t) + ' / 0:35';
     segs.forEach(function (sg, i) { segBtns[i].classList.toggle('on', t >= sg[1] && (t < sg[2] || i === segs.length - 1)); });
   }
   function tick(now) {
