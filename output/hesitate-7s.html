@@ -1,0 +1,397 @@
+<title>Hesitate 7s</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Inter:wght@400;500&display=swap">
+<style>
+/* Layout: one 1080x1920 video stage (2.5D diorama island, penguin, two doors), scaled to fit; player controls under it.
+   Stage palette is fixed like a video: blue-gray mist, ink, teal focus, warm door light, penguin navy / blue pack / red scarf. */
+:root {
+  --page-bg: #E4EBEE;
+  --page-ink: #17323D;
+  --page-muted: #5A717D;
+  --chrome: #F6F9FA;
+  --line: #C4D1D7;
+  --accent: #1F7F7A;
+  --accent-ink: #FFFFFF;
+
+  --s-bg: #EDF2F5;
+  --s-bg2: #D9E3E9;
+  --s-ink: #17323D;
+  --s-soft: #5F7A87;
+  --s-teal: #1F8A84;
+  --s-amber: #F2C25E;
+
+  --font-display: 'Outfit', 'Inter', system-ui, sans-serif;
+  --font-ui: 'Inter', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --page-bg: #0E171C; --page-ink: #E3EDF0; --page-muted: #8FA6B1;
+    --chrome: #17252C; --line: #2A3E48; --accent: #5CC8BF; --accent-ink: #0E171C;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --page-bg: #0E171C; --page-ink: #E3EDF0; --page-muted: #8FA6B1;
+  --chrome: #17252C; --line: #2A3E48; --accent: #5CC8BF; --accent-ink: #0E171C;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--page-bg); color: var(--page-ink);
+  font-family: var(--font-ui);
+  padding-block: 20px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.page { display: flex; flex-direction: column; align-items: center; gap: 16px; max-width: 700px; margin: 0 auto; }
+
+.frame { position: relative; width: 360px; height: 640px; border-radius: 18px; overflow: hidden;
+  box-shadow: 0 10px 40px rgba(10, 30, 40, .28); flex: none; }
+.stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0;
+  background: radial-gradient(120% 70% at 50% 38%, var(--s-bg) 0%, var(--s-bg2) 100%);
+  font-family: var(--font-display); color: var(--s-ink); overflow: hidden; }
+.stage svg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+.stage svg text { font-family: var(--font-display); }
+
+.wordWrap { position: absolute; left: 0; width: 1080px; top: 240px; height: 200px; line-height: 200px;
+  text-align: center; font-size: 196px; font-weight: 600; letter-spacing: -.025em; white-space: nowrap;
+  text-shadow: 0 6px 0 rgba(23, 50, 61, .07), 0 18px 30px rgba(23, 50, 61, .10); }
+.wordWrap span { display: inline-block; }
+.phon { position: absolute; left: 0; width: 1080px; top: 408px; text-align: center; font-size: 44px;
+  color: var(--s-soft); font-weight: 400; letter-spacing: .02em; opacity: 0; }
+.phon b { font-weight: 500; color: var(--s-teal); margin-right: 18px; }
+
+.blk { position: absolute; left: 90px; width: 900px; top: 930px; text-align: center; opacity: 0; }
+.tag { font-size: 34px; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--s-teal); margin-bottom: 30px; }
+.line { font-weight: 500; font-size: 76px; line-height: 1.2; text-wrap: balance; margin: 0; }
+.line .w { display: inline-block; opacity: 0; position: relative; }
+.line .em { color: var(--s-teal); font-weight: 600; }
+.line .hl::after { content: ""; position: absolute; left: -6px; right: -6px; bottom: 6px; height: 26px; border-radius: 8px;
+  background: var(--s-amber); opacity: .5; transform-origin: left center; transform: scaleX(var(--u, 0)); z-index: -1; }
+
+.controls { width: 100%; background: var(--chrome); border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+.row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+button { font: 500 14px var(--font-ui); }
+button.btn { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 10px; padding: 9px 16px; cursor: pointer; min-width: 104px; }
+button.ghost { background: transparent; color: var(--page-ink); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.time { font: 500 14px var(--font-ui); font-variant-numeric: tabular-nums; color: var(--page-muted); margin-left: auto; }
+input[type=range] { width: 100%; accent-color: var(--accent); }
+.segs { display: flex; gap: 4px; }
+.seg { min-width: 0; text-align: left; background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 7px 8px; cursor: pointer; color: var(--page-muted); }
+.seg small { display: block; font-weight: 400; font-size: 11px; opacity: .8; font-variant-numeric: tabular-nums; }
+.seg.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.note { font-size: 12px; color: var(--page-muted); text-align: center; line-height: 1.5; }
+@media (max-width: 420px) { .seg { font-size: 12px; padding: 6px; } .seg small { display: none; } }
+</style>
+<style>
+.wordWrap { font-size: 110px; top: 280px; height: 120px; line-height: 120px; opacity: 0; }
+.phon { top: 408px; }
+body.render { padding: 0 !important; background: #000; }
+body.render .page { max-width: none; display: block; }
+body.render .frame { border-radius: 0; box-shadow: none; }
+body.render .controls { display: none; }
+</style>
+
+<div class="page">
+  <div class="frame" id="frame">
+    <div class="stage" id="stage">
+      <svg id="svg" viewBox="0 0 1080 1920" aria-hidden="true">
+        <defs>
+          <filter id="b4" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+          <filter id="b8" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+          <filter id="b18" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+
+          <linearGradient id="gTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7FAFC"/><stop offset="1" stop-color="#E1EAEF"/></linearGradient>
+          <linearGradient id="gSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6D5DD"/><stop offset="1" stop-color="#AFC2CC"/></linearGradient>
+
+          <linearGradient id="gDoorL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B2C8DD"/><stop offset="1" stop-color="#7F9DBA"/></linearGradient>
+          <linearGradient id="gDoorR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#AAD6C7"/><stop offset="1" stop-color="#6DA895"/></linearGradient>
+          <linearGradient id="gFrameL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7393B0"/><stop offset="1" stop-color="#5F7F9C"/></linearGradient>
+          <linearGradient id="gFrameR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#62A08D"/><stop offset="1" stop-color="#4F8C7A"/></linearGradient>
+          <linearGradient id="gRecess" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".12" stop-color="#000" stop-opacity="0"/></linearGradient>
+          <linearGradient id="lightG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4D6"/><stop offset="1" stop-color="#F7C66A"/></linearGradient>
+          <linearGradient id="spillG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7C66A" stop-opacity=".75"/><stop offset="1" stop-color="#F7C66A" stop-opacity="0"/></linearGradient>
+          <radialGradient id="gKnob" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#FFF6DA"/><stop offset="1" stop-color="#E2B95C"/></radialGradient>
+
+          <radialGradient id="gBody" cx=".36" cy=".26" r=".85"><stop offset="0" stop-color="#465B82"/><stop offset=".6" stop-color="#2A3854"/><stop offset="1" stop-color="#1C2740"/></radialGradient>
+          <radialGradient id="gBelly" cx=".4" cy=".28" r=".8"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DDE7EE"/></radialGradient>
+          <linearGradient id="gPack" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#66AAF2"/><stop offset="1" stop-color="#2D6AC0"/></linearGradient>
+          <linearGradient id="gScarf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4646A"/><stop offset="1" stop-color="#C92F3C"/></linearGradient>
+          <linearGradient id="gOrange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC25A"/><stop offset="1" stop-color="#F08A24"/></linearGradient>
+          <radialGradient id="gCard" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E6EEF3"/></radialGradient>
+        </defs>
+        <g id="scene">
+          <!-- island -->
+          <ellipse cx="540" cy="1200" rx="470" ry="62" fill="#17323D" opacity=".16" filter="url(#b18)"/>
+          <ellipse cx="540" cy="1136" rx="492" ry="92" fill="url(#gSide)"/>
+          <ellipse cx="540" cy="1110" rx="492" ry="92" fill="url(#gTop)"/>
+          <ellipse cx="540" cy="1104" rx="440" ry="72" fill="#FFFFFF" opacity=".35"/>
+          <polygon id="spill" points="712,1082 962,1082 1030,1178 640,1178" fill="url(#spillG)" opacity="0"/>
+
+          <!-- left door -->
+          <g id="doorL">
+            <ellipse cx="248" cy="1086" rx="170" ry="16" fill="#17323D" opacity=".22" filter="url(#b8)"/>
+            <rect id="glowL" x="80" y="530" width="320" height="560" rx="40" fill="#FFD98F" opacity="0" filter="url(#b18)"/>
+            <polygon points="384,568 410,588 410,1094 384,1082" fill="#4E6B87"/>
+            <path d="M 96 1082 L 96 584 Q 96 540 140 540 L 340 540 Q 384 540 384 584 L 384 1082 Z" fill="url(#gFrameL)"/>
+            <path d="M 114 1082 L 114 596 Q 114 558 152 558 L 328 558 Q 366 558 366 596 L 366 1082 Z" fill="url(#gDoorL)"/>
+            <path d="M 114 1082 L 114 596 Q 114 558 152 558 L 328 558 Q 366 558 366 596 L 366 1082 Z" fill="url(#gRecess)"/>
+            <rect x="142" y="600" width="196" height="196" rx="18" fill="#FFFFFF" fill-opacity=".18"/>
+            <rect x="142" y="828" width="196" height="222" rx="18" fill="#FFFFFF" fill-opacity=".18"/>
+            <rect x="142" y="792" width="196" height="4" rx="2" fill="#000" fill-opacity=".06"/>
+            <circle cx="336" cy="866" r="9" fill="#17323D" opacity=".25" filter="url(#b4)"/>
+            <circle cx="334" cy="860" r="14" fill="url(#gKnob)"/>
+          </g>
+
+          <!-- right door -->
+          <g id="doorR">
+            <ellipse cx="832" cy="1086" rx="170" ry="16" fill="#17323D" opacity=".22" filter="url(#b8)"/>
+            <rect id="glowR" x="680" y="530" width="320" height="560" rx="40" fill="#FFD98F" opacity="0" filter="url(#b18)"/>
+            <rect id="glowOpen" x="660" y="520" width="360" height="590" rx="50" fill="#FFD98F" opacity="0" filter="url(#b18)"/>
+            <polygon points="696,568 670,588 670,1094 696,1082" fill="#3F7A69"/>
+            <path d="M 696 1082 L 696 584 Q 696 540 740 540 L 940 540 Q 984 540 984 584 L 984 1082 Z" fill="url(#gFrameR)"/>
+            <path d="M 714 1082 L 714 596 Q 714 558 752 558 L 928 558 Q 966 558 966 596 L 966 1082 Z" fill="url(#lightG)"/>
+            <g id="panelR">
+              <path d="M 714 1082 L 714 596 Q 714 558 752 558 L 928 558 Q 966 558 966 596 L 966 1082 Z" fill="url(#gDoorR)"/>
+              <path d="M 714 1082 L 714 596 Q 714 558 752 558 L 928 558 Q 966 558 966 596 L 966 1082 Z" fill="url(#gRecess)"/>
+              <rect x="742" y="600" width="196" height="196" rx="18" fill="#FFFFFF" fill-opacity=".18"/>
+              <rect x="742" y="828" width="196" height="222" rx="18" fill="#FFFFFF" fill-opacity=".18"/>
+              <rect x="742" y="792" width="196" height="4" rx="2" fill="#000" fill-opacity=".06"/>
+              <circle cx="748" cy="866" r="9" fill="#17323D" opacity=".25" filter="url(#b4)"/>
+              <circle cx="746" cy="860" r="14" fill="url(#gKnob)"/>
+              <rect id="panelShade" x="714" y="558" width="252" height="524" fill="#17323D" opacity="0"/>
+            </g>
+          </g>
+
+          <!-- penguin -->
+          <g id="pg">
+            <ellipse id="pShadow" cx="0" cy="2" rx="88" ry="15" fill="#17323D" opacity=".25" filter="url(#b8)"/>
+            <g id="pLean">
+              <g id="pBody">
+                <ellipse id="footL" cx="-32" cy="-7" rx="31" ry="13" fill="url(#gOrange)"/>
+                <ellipse id="footR" cx="32" cy="-7" rx="31" ry="13" fill="url(#gOrange)"/>
+                <g id="pack">
+                  <path d="M -30 -206 Q 0 -238 30 -206" fill="none" stroke="#2D6AC0" stroke-width="10" stroke-linecap="round"/>
+                  <rect x="-102" y="-210" width="204" height="170" rx="52" fill="url(#gPack)"/>
+                  <rect x="-102" y="-120" width="204" height="12" fill="#1F55A0" opacity=".35"/>
+                </g>
+                <ellipse cx="0" cy="-120" rx="84" ry="114" fill="url(#gBody)"/>
+                <ellipse cx="-30" cy="-196" rx="30" ry="14" fill="#FFFFFF" opacity=".10"/>
+                <ellipse id="belly" cx="0" cy="-90" rx="60" ry="84" fill="url(#gBelly)"/>
+                <g id="face">
+                  <circle cx="-27" cy="-170" r="41" fill="url(#gBelly)"/>
+                  <circle cx="27" cy="-170" r="41" fill="url(#gBelly)"/>
+                  <circle cx="-48" cy="-142" r="11" fill="#F5A3A3" opacity=".55"/>
+                  <circle cx="48" cy="-142" r="11" fill="#F5A3A3" opacity=".55"/>
+                </g>
+                <g id="eyeL"><ellipse rx="18" ry="22" fill="#FFFFFF" stroke="#1C2740" stroke-opacity=".18" stroke-width="2"/><g id="pupL"><circle r="11" fill="#14202E"/><circle cx="3.6" cy="-4.4" r="3.8" fill="#FFFFFF"/></g></g>
+                <g id="eyeR"><ellipse rx="18" ry="22" fill="#FFFFFF" stroke="#1C2740" stroke-opacity=".18" stroke-width="2"/><g id="pupR"><circle r="11" fill="#14202E"/><circle cx="3.6" cy="-4.4" r="3.8" fill="#FFFFFF"/></g></g>
+                <path id="lidL" d="M -16 0 Q 0 9 16 0" fill="none" stroke="#14202E" stroke-width="5" stroke-linecap="round" opacity="0"/>
+                <path id="lidR" d="M -16 0 Q 0 9 16 0" fill="none" stroke="#14202E" stroke-width="5" stroke-linecap="round" opacity="0"/>
+                <path id="brL" d="M -12 0 L 12 0" stroke="#14202E" stroke-width="6.5" stroke-linecap="round"/>
+                <path id="brR" d="M -12 0 L 12 0" stroke="#14202E" stroke-width="6.5" stroke-linecap="round"/>
+                <path id="beak" d="M -17 -150 Q 0 -160 17 -150 Q 5 -126 0 -124 Q -5 -126 -17 -150 Z" fill="url(#gOrange)"/>
+                <g id="straps">
+                  <path d="M -62 -152 Q -70 -100 -56 -50" fill="none" stroke="#3B7ED2" stroke-width="15" stroke-linecap="round"/>
+                  <path d="M 62 -152 Q 70 -100 56 -50" fill="none" stroke="#3B7ED2" stroke-width="15" stroke-linecap="round"/>
+                  <rect x="-66" y="-96" width="16" height="12" rx="3" fill="#F2C25E"/>
+                  <rect x="50" y="-96" width="16" height="12" rx="3" fill="#F2C25E"/>
+                </g>
+                <g id="scarf">
+                  <path d="M -86 -136 Q 0 -120 86 -136 L 86 -114 Q 0 -96 -86 -114 Z" fill="url(#gScarf)"/>
+                  <path d="M -86 -124 Q 0 -108 86 -124" fill="none" stroke="#FFFFFF" stroke-opacity=".25" stroke-width="4"/>
+                  <g id="tail">
+                    <path d="M -12 0 L 12 0 L 16 74 Q 4 84 -8 74 Z" fill="url(#gScarf)"/>
+                    <path d="M -10 50 L 15 50 M -9 62 L 15 62" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="4"/>
+                  </g>
+                  <circle id="knot" cx="44" cy="-116" r="13" fill="#D93B46"/>
+                </g>
+                <g id="flL"><path d="M 0 0 C 17 10 21 52 11 94 C 6 106 -8 106 -10 94 C -15 52 -13 12 0 0 Z" fill="url(#gBody)"/></g>
+                <g id="flR"><path d="M 0 0 C 17 10 21 52 11 94 C 6 106 -8 106 -10 94 C -15 52 -13 12 0 0 Z" fill="url(#gBody)"/></g>
+              </g>
+            </g>
+            <!-- effects (not leaning) -->
+            <g id="dots" transform="translate(0 -290)" opacity="0">
+              <circle id="d0" cx="-30" cy="0" r="8" fill="#5F7A87"/><circle id="d1" cx="0" cy="0" r="8" fill="#5F7A87"/><circle id="d2" cx="30" cy="0" r="8" fill="#5F7A87"/>
+            </g></g>
+        </g>
+      </svg>
+      <div class="wordWrap" id="word">hesitate</div>
+      <div class="phon" id="phon"><b>verb</b>/ˈhez.ɪ.teɪt/</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="row">
+      <button class="btn" id="play" type="button">Пауза</button>
+      <button class="ghost" id="restart" type="button">С начала</button>
+      <span class="time" id="time">0:00 / 0:07</span>
+    </div>
+    <input type="range" id="scrub" min="0" max="7" step="0.01" value="0" aria-label="Время">
+    <div class="segs" id="segs"></div>
+    <div class="note">Кадр 1080×1920 (9:16), 7 с.</div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var DUR = 7;
+  var $ = function (id) { return document.getElementById(id); };
+  var clamp01 = function (x) { return Math.max(0, Math.min(1, x)); };
+  var ease = function (u) { return u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+  var sine = function (u) { return -(Math.cos(Math.PI * u) - 1) / 2; };
+  var easeOut = function (u) { return 1 - Math.pow(1 - u, 3); };
+  function tr(k, t, f) {
+    f = f || ease;
+    if (t <= k[0][0]) return k[0][1];
+    for (var i = 1; i < k.length; i++) if (t <= k[i][0]) {
+      var a = k[i - 1], b = k[i]; return a[1] + (b[1] - a[1]) * f((t - a[0]) / (b[0] - a[0]));
+    }
+    return k[k.length - 1][1];
+  }
+
+  /* 0–1 appear · 1–4 look left, look right, weight shift, pause unsure · 4–6 choose green door, slow open · 6–7 hold */
+  var T = {
+    intro: [[0,0],[1.0,1]],
+    word:  [[0.05,0],[0.8,1]],
+    phon:  [[0.3,0],[1.0,1]],
+    cx:    [[0,540],[4.15,540],[5.0,738],[7,738]],
+    turn:  [[0,0],[1.15,0],[1.55,-1],[2.05,-1],[2.5,1],[2.85,1],[3.15,.25],[4.0,.25],[4.3,.85],[7,.85]],
+    lean:  [[0,0],[2.85,0],[3.15,-4.5],[3.5,4],[3.8,0],[7,0]],
+    shift: [[0,0],[2.85,0],[3.15,-7],[3.5,6],[3.8,0],[7,0]],
+    brW:   [[0,4],[1.15,4],[1.55,10],[3.9,13],[4.4,3],[7,3]],
+    brUp:  [[0,2],[1.15,2],[1.55,3],[3.3,3],[3.6,6],[4.0,4],[4.4,4],[7,4]],
+    brAsym:[[0,0],[3.25,0],[3.55,6],[3.95,6],[4.25,0],[7,0]],
+    eye:   [[0,1],[3.55,1],[3.62,.08],[3.72,1],[7,1]],
+    flipR: [[0,-12],[4.5,-12],[5.0,-62],[5.6,-62],[6.0,-28],[7,-28]],
+    flipL: [[0,12],[7,12]],
+    glowR: [[0,0],[3.95,0],[4.3,.65],[4.8,.3],[7,.3]],
+    glowL: [[0,0],[1.3,0],[1.6,.5],[2.0,.5],[2.3,0],[7,0]],
+    door:  [[0,1],[4.6,1],[6.0,.1],[7,.1]],
+    dots:  [[0,0],[1.05,0],[1.35,1],[3.85,1],[4.15,0],[7,0]],
+    cam:   [[0,0],[7,1]]
+  };
+
+  var el = {};
+  ['scene','doorL','doorR','pg','pShadow','pLean','pBody','footL','footR','pack','belly','face','eyeL','eyeR','pupL','pupR','lidL','lidR','brL','brR','beak',
+   'straps','tail','knot','flL','flR','dots','d0','d1','d2','glowL','glowR','glowOpen','panelR','panelShade','spill','word','phon'].forEach(function (id) { el[id] = $(id); });
+  function at(e, a, v) { e.setAttribute(a, v); }
+
+  function render(t) {
+    var cam = tr(T.cam, t, sine);
+    /* text */
+    var wo = tr(T.word, t);
+    el.word.style.opacity = wo;
+    el.word.style.transform = 'translate(' + (-cam * 3) + 'px,' + ((1 - easeOut(wo)) * 24) + 'px)';
+    var po = tr(T.phon, t);
+    el.phon.style.opacity = po;
+    el.phon.style.transform = 'translate(' + (-cam * 3) + 'px,' + ((1 - easeOut(po)) * 18) + 'px)';
+
+    /* scene: soft rise + slow camera push (1.00 → 1.035) */
+    var io = tr(T.intro, t, easeOut);
+    var s = 1 + cam * .035;
+    at(el.scene, 'transform', 'translate(540 ' + (930 + (1 - io) * 40) + ') scale(' + s + ') translate(-540 -830)');
+    at(el.scene, 'opacity', io);
+    /* parallax: doors drift less than penguin */
+    at(el.doorL, 'transform', 'translate(' + (-cam * 8) + ' 0)');
+    at(el.doorR, 'transform', 'translate(' + (-cam * 8) + ' 0)');
+
+    var cx = tr(T.cx, t);
+    var v = (tr(T.cx, t + .02) - tr(T.cx, t - .02)) / .04;
+    var mv = clamp01(Math.abs(v) / 60);
+    var ph = cx * .1;
+    var waddle = Math.sin(ph) * 6 * mv;
+    var hop = -Math.abs(Math.sin(ph)) * 6 * mv;
+    var px = cx + tr(T.shift, t) - cam * 18;
+    at(el.pg, 'transform', 'translate(' + px + ' 1124) scale(1.2)');
+    at(el.pShadow, 'rx', 88 * (1 + hop / 80));
+    at(el.pLean, 'transform', 'translate(0 ' + hop + ') rotate(' + (tr(T.lean, t) + waddle) + ')');
+    var idle = .01 * Math.sin(t * 2.2);
+    at(el.pBody, 'transform', 'scale(' + (1 + idle) + ' ' + (1 - idle * .5) + ')');
+    at(el.footL, 'cy', -7 - Math.max(0, Math.sin(ph)) * 9 * mv);
+    at(el.footR, 'cy', -7 - Math.max(0, -Math.sin(ph)) * 9 * mv);
+
+    var tu = tr(T.turn, t), fx = tu * 15;
+    at(el.face, 'transform', 'translate(' + fx + ' 0)');
+    at(el.belly, 'cx', tu * 7);
+    at(el.pack, 'transform', 'translate(' + (-tu * 18) + ' 0)');
+    at(el.straps, 'transform', 'translate(' + (tu * 5) + ' 0)');
+    at(el.beak, 'transform', 'translate(' + (tu * 22) + ' 0)');
+    at(el.knot, 'cx', 44 + tu * 8);
+    var tailRot = Math.sin(t * 2.1) * 4 + Math.sin(t * 3.7) * 1.5 - v * .05 - tu * 6 + waddle * .8 - tr(T.lean, t) * .8;
+    at(el.tail, 'transform', 'translate(' + (44 + tu * 8) + ' -114) rotate(' + tailRot + ')');
+
+    var eo = tr(T.eye, t), pxo = tu * 7;
+    at(el.eyeL, 'transform', 'translate(' + (-24 + fx) + ' -172) scale(1 ' + eo + ')');
+    at(el.eyeR, 'transform', 'translate(' + (24 + fx) + ' -172) scale(1 ' + eo + ')');
+    at(el.pupL, 'transform', 'translate(' + pxo + ' 0)');
+    at(el.pupR, 'transform', 'translate(' + pxo + ' 0)');
+    at(el.lidL, 'opacity', 0); at(el.lidR, 'opacity', 0);
+
+    var w = tr(T.brW, t), up = tr(T.brUp, t), asym = tr(T.brAsym, t);
+    at(el.brL, 'transform', 'translate(' + (-25 + fx) + ' ' + (-202 - up - asym) + ') rotate(' + (-w - asym) + ')');
+    at(el.brR, 'transform', 'translate(' + (25 + fx) + ' ' + (-202 - up) + ') rotate(' + w + ')');
+    at(el.flL, 'transform', 'translate(-78 -142) rotate(' + (tr(T.flipL, t) + Math.sin(t * 2.2) * 2) + ')');
+    at(el.flR, 'transform', 'translate(78 -142) rotate(' + (tr(T.flipR, t) - Math.sin(t * 2.2) * 2) + ')');
+
+    at(el.dots, 'opacity', tr(T.dots, t) * .9);
+    at(el.dots, 'transform', 'translate(' + (fx * .3) + ' -290)');
+    ['d0', 'd1', 'd2'].forEach(function (id, i) {
+      var k = .5 + .5 * Math.sin(t * 4.2 - i * 1.1);
+      at(el[id], 'r', 7 + 1.6 * k); at(el[id], 'cy', -3 * k); at(el[id], 'opacity', .55 + .45 * k);
+    });
+
+    at(el.glowL, 'opacity', tr(T.glowL, t) * .75);
+    at(el.glowR, 'opacity', tr(T.glowR, t) * .75);
+    var d = tr(T.door, t, sine);
+    at(el.panelR, 'transform', 'translate(966 0) scale(' + d + ' 1) translate(-966 0)');
+    at(el.panelShade, 'opacity', (1 - d) * .35);
+    var lo = (1 - d) / .9;
+    at(el.spill, 'opacity', lo * (1 + .04 * Math.sin(t * 3)));
+    at(el.glowOpen, 'opacity', lo * .65);
+  }
+
+  var t = 0, playing = true, last = performance.now();
+  var playBtn = $('play'), scrub = $('scrub'), timeEl = $('time'), frame = $('frame'), stage = $('stage');
+  var segs = [['Появление', 0, 1], ['Сомнение', 1, 4], ['Выбор', 4, 6], ['Финал', 6, 7]];
+  var segBtns = segs.map(function (sg) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'seg';
+    b.style.flex = (sg[2] - sg[1]) + ' 1 0';
+    b.innerHTML = sg[0] + '<small>' + sg[1] + '–' + sg[2] + ' с</small>';
+    b.addEventListener('click', function () { t = sg[1]; });
+    $('segs').appendChild(b); return b;
+  });
+  function ui() {
+    playBtn.textContent = playing ? 'Пауза' : (t >= DUR ? 'Ещё раз' : 'Играть');
+    scrub.value = t; timeEl.textContent = '0:0' + Math.floor(t) + ' / 0:07';
+    segs.forEach(function (sg, i) { segBtns[i].classList.toggle('on', t >= sg[1] && (t < sg[2] || i === segs.length - 1)); });
+  }
+  function tick(now) {
+    var dt = Math.min(.1, (now - last) / 1000); last = now;
+    if (playing) { t += dt; if (t >= DUR) { t = DUR; playing = false; } }
+    render(t); ui(); requestAnimationFrame(tick);
+  }
+  playBtn.addEventListener('click', function () { if (!playing) { if (t >= DUR) t = 0; playing = true; } else playing = false; });
+  $('restart').addEventListener('click', function () { t = 0; playing = true; });
+  scrub.addEventListener('input', function () { t = parseFloat(scrub.value); });
+  document.addEventListener('keydown', function (e) { if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); playBtn.click(); } });
+  window.__seek = function (x) { t = x; playing = false; render(t); ui(); };
+
+  var renderMode = location.hash === '#render';
+  function fit() {
+    if (renderMode) { frame.style.width = '1080px'; frame.style.height = '1920px'; stage.style.transform = 'none'; return; }
+    var page = document.querySelector('.page');
+    var availW = Math.min(page.clientWidth || 360, 620);
+    var availH = Math.max(480, (window.innerHeight || 900) - 210);
+    var w = Math.max(240, Math.min(availW, availH * 9 / 16));
+    frame.style.width = w + 'px'; frame.style.height = (w * 16 / 9) + 'px';
+    stage.style.transform = 'scale(' + (w / 1080) + ')';
+  }
+  if (renderMode) { document.body.classList.add('render'); playing = false; }
+  window.addEventListener('resize', fit); fit();
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { t = 7; playing = false; }
+  requestAnimationFrame(tick);
+})();
+</script>
