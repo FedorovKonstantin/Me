@@ -94,4 +94,88 @@ sf.write("tts/h1.wav", a, sr)
 ## 8. Что дальше
 
 - Следующие слова по тому же шаблону (идеи: *procrastinate, curious, overwhelmed, brave, confused, relieved*).
-- Оформление профиля (аватар с Lapsi, био, обложки Highlights и Reels) — велось в отдельной сессии.
+- Оформление профиля — см. раздел 9 (начато в отдельной сессии, продолжать вместе с роликами).
+
+## 9. Оформление Instagram-профиля
+
+### Решения пользователя
+- Аудитория: **все подряд** (не только русскоязычные). Все подписи, био и текст на картинках: **на английском**.
+- Уровень зрителей: **B1 и выше**.
+- Картинки для профиля рисуются **генератором изображений по промптам** (ниже). Пользователь прикладывает к ним **своё фото пингвина** как референс.
+
+### Правила оформления
+- Всё в одном стиле с роликами: мягкий 2.5D, серо-голубой фон, бирюзовый акцент `#1F8A84`, тёплый жёлтый свет, Lapsi с синим рюкзаком и красным шарфом.
+- **Текст на обложках не поручать генератору**: он искажает буквы. Генератор рисует картинку с пустым местом, текст накладывается шрифтом **Outfit**.
+- Все промпты отправлять **по очереди в одном чате** генератора, начиная с листа персонажа. Так персонаж получается одинаковым.
+- **Аватарка**: голова и плечи Lapsi крупно, по центру, шарф и лямка рюкзака видны, лицо примерно 60% кадра. Должна читаться в маленьком кружке.
+- **Обложки Reels**: 9:16, верхняя-средняя часть (25–55% высоты) пустая под крупное слово. Всё важное в центральной зоне 3:4: сетка профиля обрезает края. Разные позы Lapsi, чтобы сетка не была однообразной.
+- **Поле «Имя» профиля** участвует в поиске, туда добавить ключевые слова, например *Lapsi · English word a day*.
+- Тон био и подписей такой же, как у роликов: спокойный, тёплый, без давления.
+
+### Рубрики (предложены, пока не утверждены)
+Они же разделы Highlights и форматы будущих роликов:
+
+| Highlight | Что внутри | Иконка |
+|---|---|---|
+| Words | слово дня | раскрытая книжка |
+| Mix-ups | похожие слова (affect/effect) | две двери, синяя и мятная |
+| Phrasal | фразовые глаголы | два кусочка пазла |
+| Say it better | «вместо very good скажи…» | облачко речи со звёздочкой |
+| Quiz | мини-тесты | знак вопроса |
+| Lapsi | о проекте и маскоте | рюкзак с шарфом |
+
+### Промпты для генератора изображений
+
+**0. Лист персонажа** (первым, вместе с фото пингвина):
+```
+Use the attached penguin photo as a reference for the character's proportions and face.
+
+Create a character sheet for "Lapsi" — a small, cute baby penguin mascot.
+Style: soft minimalist 2.5D cartoon, smooth rounded shapes, gentle soft shading, no harsh outlines, clean and calm, like a premium kids' app illustration.
+Character: round chubby body, dark navy-charcoal back (#17323D), white belly, small orange beak and feet, big friendly dark eyes with a white highlight, light pink blush on cheeks (#F5A3A3).
+Accessories: a small blue backpack (#3B7ED2) and a cozy red knitted scarf.
+Show: front view, 3/4 view, side view, and back view (backpack visible), plus 4 facial expressions: calm smile, curious, thinking, happy waving.
+Background: plain light grey-blue (#E3EDF0). No text.
+```
+
+**1. Аватарка** (попросить 3–4 варианта):
+```
+Same Lapsi penguin character, same style as the character sheet.
+Close-up portrait: head and upper body, centered, slightly 3/4 turned, calm warm smile, looking at the viewer. Red scarf clearly visible, one backpack strap visible on the shoulder.
+Soft warm yellow light from the upper left (#F7C66A glow), gentle rim light.
+Background: smooth light grey-blue gradient (#E3EDF0 to #C7D5DC), nothing else.
+Composition for a circular Instagram profile crop: the face fills about 60% of the frame, generous even padding, nothing important near the corners.
+Square 1:1, high resolution, no text.
+```
+
+**2. Шаблон обложки Reels 9:16** (3–4 варианта с разными позами: думает, машет, выглядывает из двери, читает книжку):
+```
+Same Lapsi penguin and style.
+Vertical 9:16 scene: a minimalist room with a light grey-blue background (#E3EDF0), a white oval platform on the floor, and two doors in the back — one blue (#3B7ED2), one mint (#5CC8BF). Warm yellow light softly glowing.
+Lapsi stands on the platform in the lower third, full body, curious expression, holding a backpack strap.
+Leave the upper-middle part of the image (from 25% to 55% of the height) completely empty and calm — space for a big title word that will be added later.
+Keep all key elements inside the central 3:4 area, because the profile grid crops the edges.
+No text, no letters.
+```
+
+**3. Обложки Highlights** (набор из 6):
+```
+Create a set of 6 matching Instagram Highlight cover icons in the same soft 2.5D style as Lapsi.
+Each icon: a simple rounded object centered on a solid light grey-blue circle background (#E3EDF0), soft shadow, accent color teal (#1F8A84) with touches of warm yellow (#F7C66A) and red (#E0524A) like Lapsi's scarf.
+Icons:
+1. an open book
+2. two small doors side by side, blue and mint
+3. two puzzle pieces clicking together
+4. a speech bubble with a small sparkle
+5. a rounded question mark
+6. Lapsi's small blue backpack with a red scarf tied on it
+Same size, same lighting, same line weight across all six. Square 1:1 each, generous padding for circular crop. No text.
+```
+Вариант: на каждой иконке маленький Lapsi держит предмет. Это милее, но в мелком кружке читается хуже.
+
+### Что осталось сделать
+1. Сгенерировать картинки по промптам, выбрать аватарку.
+2. Наложить текст шрифтом Outfit на обложки Reels и Highlights.
+3. Собрать макет сетки профиля и проверить, как он смотрится.
+4. Написать имя профиля и 3–4 варианта био на английском.
+5. Утвердить рубрики.
